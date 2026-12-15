@@ -2,6 +2,8 @@
 set -euo pipefail
 
 cd /home/azureuser/boostmon
+sudo mkdir -p /var/lib/boostmon
+sudo chown azureuser:azureuser /var/lib/boostmon
 python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
 sudo cp deploy/boostmon.service /etc/systemd/system/boostmon.service
