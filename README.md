@@ -19,6 +19,6 @@ python -m flask --app app run --debug
 | GET | `/health` | `{"status":"ok","service":"boostmon"}` |
 | GET | `/api/v1` | service name and version |
 
-## VM
+## Deploy
 
-`azure/deploy.ps1` copies this app to `boostmon01` and restarts the `boostmon` systemd service. The Azure network security group still has to allow inbound TCP 5000 before the API is reachable from the internet.
+Push `main`, then from the `azure` folder run `.\deploy.ps1`. The VM checks out `origin/main` in `/home/azureuser/boostmon` and `deploy/install.sh` refreshes the virtualenv and restarts the `boostmon` service. Edits made on the VM are discarded on the next deploy.
